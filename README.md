@@ -12,7 +12,7 @@ login page talk to the Div API in `api/`.
 ## What is where
 
 ```
-api/                        Div API — serverless functions (Vercel Node runtime)
+artifacts/div-platform/api/   Div API — serverless functions (Vercel Node runtime)
   healthz.ts                GET  /api/healthz
   developers.ts             GET  /api/developers?q=&specialization=&available=&sort=
   templates.ts              GET  /api/templates?q=&category=
