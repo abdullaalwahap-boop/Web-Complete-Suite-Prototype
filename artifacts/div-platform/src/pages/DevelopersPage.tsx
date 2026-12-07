@@ -28,9 +28,15 @@ export default function DevelopersPage() {
 
   const filteredDevelopers = useMemo(() => {
     return developers.filter(dev => {
-      const matchesSearch = search === "" || 
-        dev.name.toLowerCase().includes(search.toLowerCase()) || 
-        dev.specialization.toLowerCase().includes(search.toLowerCase());
+      const normalizedSearch = search.trim().toLocaleLowerCase();
+      const searchableText = [
+        dev.name,
+        dev.title,
+        dev.specialization,
+        dev.bio,
+        ...((dev as typeof dev & { skills?: string[] }).skills ?? []),
+      ].join(" ").toLocaleLowerCase();
+      const matchesSearch = normalizedSearch === "" || searchableText.includes(normalizedSearch);
       
       const matchesCategory = selectedCategory === 'All' || dev.specialization === selectedCategory;
       
