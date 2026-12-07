@@ -98,7 +98,8 @@ jobs:
           RzIbE/WOZQ/cCfg0AvjjrEkOAXKgPaGKbchoYEMzaHd9636zi57+raWaP6QzAUFMMnH4024TStHKxFEwBhGS73lh2hpJJtZat0IYx9XS52ntaKZbLmqMQoVcaU7DM3NvnQgKU3ywCNge4zEUxUEiEI45Ult0ypSmo0wfc2qq4xj9dKTVDxqZoAoXbZqolGXD1PEbMQHX
           0B0mFlKjQZ6SaRzkEq2kluxV1UUJOm6dQ7XfJ2qV4PFDqA34/Ho5lQGgBhd0esHSOFmyhYtQCjCdDWmHromm4g6KIbHbG8B/ijpL+HDlmdBPq8GSEzFr22TxDU3epJyu1qErm3kod7i19mCjQZOA83aemAUPIC71+jNuZHgvfPH85dE21hePdw/30er1p+1VhgXhUERg
           jygM4MWS0nb4uprDIvM235HEAFZjLjkFJAPmqNem5TnFSqNliHRT8h+E3xyJlsWAhWLfszTy9tLSpSBDVvghlzZs50vgSmKkBcTzKVp3CWWbzaZw/odvswjOJe5sHcLuEm18kaI5UeS6F6W1x9NKDTtr+9K/Zy4p4htZyTKxUKb1F+lU9E7SNMfGcDIkZ0nYhymZO7+l
-          WaVaHVwn/Smygx1Lyg2c3M86+hyhH8dk1t4xDDUXXTgQ1PrqTjFqXd8mHw0MJNMjynWSni1hqR+TyU/TLhBSPG4UQ0zCoPCrvvxWqUpVqlKVqlSlKlWpSlWqUpWqVKUqValKVapSlapUpSpVqUpfWfp/BHTgNgDwAAA=          PAYLOAD
+          WaVaHVwn/Smygx1Lyg2c3M86+hyhH8dk1t4xDDUXXTgQ1PrqTjFqXd8mHw0MJNMjynWSni1hqR+TyU/TLhBSPG4UQ0zCoPCrvvxWqUpVqlKVqlSlKlWpSlWqUpWqVKUqValKVapSlapUpSpVqUpfWfp/BHTgNgDwAAA=
+          PAYLOAD
           git rm -rq --ignore-unmatch api || true
           git rm -q --ignore-unmatch vercel.json || true
           tar xzf /tmp/p2.tar.gz -C .
@@ -118,7 +119,4 @@ jobs:
       - name: Remove this workflow
         run: |
           git rm -q .github/workflows/div-sync-2.yml || true
-          if [ -n "$(git status --porcelain .github/workflows/div-sync-2.yml)" ]; then
-            git commit -m "div-sync: remove bootstrap workflow"
-            git push
-          fi
+          git status --porcelain | grep -q div-sync-2.yml && git commit -m "div-sync: remove bootstrap workflow" && git push
