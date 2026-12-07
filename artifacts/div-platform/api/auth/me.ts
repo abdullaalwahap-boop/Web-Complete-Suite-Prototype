@@ -1,5 +1,5 @@
-import { bearerToken, fail, methodNotAllowed, ok, withApi } from '../_lib/http';
-import { readSession } from '../_lib/session';
+import { bearerToken, fail, methodNotAllowed, ok, withApi } from '../_lib/http.js';
+import { readSession } from '../_lib/session.js';
 
 export default withApi(async (req, res) => {
   if ((req.method ?? 'GET').toUpperCase() !== 'GET') {

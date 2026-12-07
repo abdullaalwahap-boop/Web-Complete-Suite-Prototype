@@ -1,5 +1,5 @@
-import { templates } from './_lib/catalog';
-import { methodNotAllowed, ok, queryValue, withApi } from './_lib/http';
+import { templates } from './_lib/catalog.js';
+import { methodNotAllowed, ok, queryValue, withApi } from './_lib/http.js';
 
 export default withApi(async (req, res) => {
   if ((req.method ?? 'GET').toUpperCase() !== 'GET') {

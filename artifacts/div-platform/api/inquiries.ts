@@ -1,5 +1,5 @@
-import { clientIp, EMAIL_PATTERN, fail, headerValue, methodNotAllowed, ok, readBody, withApi } from './_lib/http';
-import { listPrefix, readJSON, writeJSON } from './_lib/store';
+import { clientIp, EMAIL_PATTERN, fail, headerValue, methodNotAllowed, ok, readBody, withApi } from './_lib/http.js';
+import { listPrefix, readJSON, writeJSON } from './_lib/store.js';
 import crypto from 'node:crypto';
 
 type Inquiry = {

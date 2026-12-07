@@ -1,8 +1,8 @@
 import crypto from 'node:crypto';
-import { EMAIL_PATTERN, fail, methodNotAllowed, ok, readBody, withApi } from '../_lib/http';
-import { hashPassword } from '../_lib/auth';
-import { createSession } from '../_lib/session';
-import { findUserByEmail, publicUser, saveUser } from '../_lib/users';
+import { EMAIL_PATTERN, fail, methodNotAllowed, ok, readBody, withApi } from '../_lib/http.js';
+import { hashPassword } from '../_lib/auth.js';
+import { createSession } from '../_lib/session.js';
+import { findUserByEmail, publicUser, saveUser } from '../_lib/users.js';
 
 export default withApi(async (req, res) => {
   if ((req.method ?? 'GET').toUpperCase() !== 'POST') {

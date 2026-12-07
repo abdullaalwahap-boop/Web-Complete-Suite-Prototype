@@ -9,15 +9,15 @@
 import http from 'node:http';
 
 const ROUTES: Record<string, () => Promise<{ default: Function }>> = {
-  '/api/healthz': () => import('../healthz.ts'),
-  '/api/developers': () => import('../developers.ts'),
-  '/api/templates': () => import('../templates.ts'),
-  '/api/stats': () => import('../stats.ts'),
-  '/api/inquiries': () => import('../inquiries.ts'),
-  '/api/auth/register': () => import('../auth/register.ts'),
-  '/api/auth/login': () => import('../auth/login.ts'),
-  '/api/auth/me': () => import('../auth/me.ts'),
-  '/api/auth/logout': () => import('../auth/logout.ts'),
+  '/api/healthz': () => import('../healthz.js'),
+  '/api/developers': () => import('../developers.js'),
+  '/api/templates': () => import('../templates.js'),
+  '/api/stats': () => import('../stats.js'),
+  '/api/inquiries': () => import('../inquiries.js'),
+  '/api/auth/register': () => import('../auth/register.js'),
+  '/api/auth/login': () => import('../auth/login.js'),
+  '/api/auth/me': () => import('../auth/me.js'),
+  '/api/auth/logout': () => import('../auth/logout.js'),
 };
 
 const port = Number(process.env.PORT ?? 3001);

@@ -1,5 +1,5 @@
-import { readJSON, writeJSON } from './store';
-import { userKeyForEmail } from './auth';
+import { readJSON, writeJSON } from './store.js';
+import { userKeyForEmail } from './auth.js';
 
 export type UserRecord = {
   id: string;

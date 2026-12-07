@@ -1,6 +1,6 @@
-import { newToken, sessionKeyForToken } from './auth';
-import { readJSON, removePath, writeJSON } from './store';
-import type { UserRecord } from './users';
+import { newToken, sessionKeyForToken } from './auth.js';
+import { readJSON, removePath, writeJSON } from './store.js';
+import type { UserRecord } from './users.js';
 
 export type SessionRecord = {
   userId: string;

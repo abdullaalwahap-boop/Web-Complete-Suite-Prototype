@@ -1,5 +1,5 @@
-import { developers } from './_lib/catalog';
-import { methodNotAllowed, ok, queryValue, withApi } from './_lib/http';
+import { developers } from './_lib/catalog.js';
+import { methodNotAllowed, ok, queryValue, withApi } from './_lib/http.js';
 
 function priceFloor(range: string): number {
   const match = /\d[\d,]*/.exec(range);

@@ -1,6 +1,6 @@
-import { developers, templates } from './_lib/catalog';
-import { methodNotAllowed, ok, withApi } from './_lib/http';
-import { listPrefix } from './_lib/store';
+import { developers, templates } from './_lib/catalog.js';
+import { methodNotAllowed, ok, withApi } from './_lib/http.js';
+import { listPrefix } from './_lib/store.js';
 
 export default withApi(async (req, res) => {
   if ((req.method ?? 'GET').toUpperCase() !== 'GET') {

@@ -1,5 +1,5 @@
-import { ok, withApi } from './_lib/http';
-import { storageMode } from './_lib/store';
+import { ok, withApi } from './_lib/http.js';
+import { storageMode } from './_lib/store.js';
 
 export default withApi(async (_req, res) => {
   ok(res, {
