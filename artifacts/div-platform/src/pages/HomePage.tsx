@@ -9,8 +9,8 @@ import { TemplateCard } from "@/components/TemplateCard";
 import { TemplateModal } from "@/components/TemplateModal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { developers } from "@/data/developers";
-import { templates, type Template } from "@/data/templates";
+import { type Template } from "@/data/templates";
+import { useDevelopers, useTemplates } from "@/hooks/useCatalog";
 
 const reveal: Variants = {
   hidden: { opacity: 0, y: 26 },
@@ -29,6 +29,8 @@ const categories = [
 ];
 
 export default function HomePage() {
+  const { developers } = useDevelopers();
+  const { templates } = useTemplates();
   const [search, setSearch] = useState("");
   const [, setLocation] = useLocation();
   const [selectedTemplate, setSelectedTemplate] = useState<Template | null>(null);

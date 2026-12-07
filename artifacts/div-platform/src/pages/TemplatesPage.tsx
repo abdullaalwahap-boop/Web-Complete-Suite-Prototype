@@ -1,6 +1,6 @@
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { templates } from "@/data/templates";
+import { useTemplates } from "@/hooks/useCatalog";
 import { TemplateCard } from "@/components/TemplateCard";
 import { TemplateModal } from "@/components/TemplateModal";
 import { useState } from "react";
@@ -9,6 +9,7 @@ import { motion } from "framer-motion";
 const categories = ['All', 'Dashboards', 'Portfolio', 'E-commerce', 'Restaurant', 'Hotel', 'SaaS Landing'];
 
 export default function TemplatesPage() {
+  const { templates } = useTemplates();
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [selectedTemplate, setSelectedTemplate] = useState(null);
 

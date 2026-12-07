@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Developer } from "@/data/developers";
+import { ApiRequestError, createInquiry } from "@/lib/api";
 import {
   Dialog,
   DialogContent,
@@ -75,33 +76,24 @@ export function ContactDialog({ developer, isOpen, onClose }: ContactDialogProps
     setServerError(null);
 
     try {
-      const res = await fetch(`${import.meta.env.BASE_URL}api/inquiries`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          developerId: developer.id,
-          developerName: developer.name,
-          visitorName: form.name.trim(),
-          visitorEmail: form.email.trim(),
-          projectDescription: form.project.trim(),
-        }),
+      await createInquiry({
+        developerId: developer.id,
+        developerName: developer.name,
+        visitorName: form.name.trim(),
+        visitorEmail: form.email.trim(),
+        projectDescription: form.project.trim(),
       });
-
-      // Static prototype (GitHub Pages) has no API: treat 404/405 as demo success.
-      if (res.status === 404 || res.status === 405) {
+      setSubmitted(true);
+    } catch (error) {
+      // Static build without an API (GitHub Pages): treat 404/405 as demo success.
+      if (error instanceof ApiRequestError && (error.status === 404 || error.status === 405)) {
         setSubmitted(true);
         return;
       }
-
-      if (!res.ok) {
-        const data = await res.json().catch(() => null);
-        const msg = data?.error ?? `Server error (${res.status}). Please try again.`;
-        setServerError(msg);
+      if (error instanceof ApiRequestError) {
+        setServerError(error.message);
         return;
       }
-
-      setSubmitted(true);
-    } catch {
       if (import.meta.env.PROD) { setSubmitted(true); return; }
       setServerError("Network error. Please check your connection and try again.");
     } finally {

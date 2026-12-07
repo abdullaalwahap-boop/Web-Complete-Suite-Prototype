@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { developers, Specialization } from "@/data/developers";
+import { type Specialization } from "@/data/developers";
+import { useDevelopers } from "@/hooks/useCatalog";
 import { DeveloperCard } from "@/components/DeveloperCard";
 import { Input } from "@/components/ui/input";
 import { Search } from "lucide-react";
@@ -11,6 +12,7 @@ import { motion, AnimatePresence } from "framer-motion";
 const categories: ('All' | Specialization)[] = ['All', 'Dashboards', 'Portfolios', 'E-commerce', 'Restaurants', 'Hotels'];
 
 export default function DevelopersPage() {
+  const { developers } = useDevelopers();
   const [location] = useLocation();
   const searchParams = new URLSearchParams(window.location.search);
   const initialQuery = searchParams.get('q') || '';
